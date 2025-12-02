@@ -17,7 +17,7 @@
 
                 <h2 class="text-center mb-4 fw-bold">Add New Book</h2>
 
-                <form action="/books/add" method="POST">
+                <form action="/addBook" method="POST">
 
                     <div class="mb-3">
                         <label for="name" class="form-label">Book Name</label>
@@ -38,6 +38,7 @@
                         <label for="genre" class="form-label">Genre</label>
                         <select name="genre" id="genre" class="form-select">
                             <option value="">Select Genre</option>
+                            <option value="spiritual">Spiritual</option>
                             <option value="fiction">Fiction</option>
                             <option value="nonfiction">Non-Fiction</option>
                             <option value="mystery">Mystery</option>
@@ -78,7 +79,7 @@
 
 
                     <div class="form-check mb-4">
-                        <input id="discount" class="form-check-input" type="checkbox" name="discountEligible">
+                        <input id="discount" value="true" class="form-check-input" type="checkbox" name="discountEligible">
                         <label for="discount" class="form-check-label">Eligible for Discount</label>
                     </div>
 

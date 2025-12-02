@@ -31,6 +31,6 @@ const bookSchema = new mongoose.Schema({
     }
 });
 
-const BookModel = mongoose.model("BookModel", bookSchema);
+const BookModel = new mongoose.model("BookModel", bookSchema);
 
 export default BookModel;

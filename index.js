@@ -1,5 +1,6 @@
 import express from "express";
 import connectDB from "./config/db.js";
+import BookModel from "./models/bookModel.js";
 
 const app = express();
 const PORT = 8000;
@@ -17,6 +18,53 @@ app.listen(PORT, (error) => {
     console.log(`Server is running on port http://localhost:${PORT}`);
 })
 
-app.get("/", (req, res) => {
-    res.render("index");
+app.get("/", async (req, res) => {
+    try {
+        const newBook = await BookModel.find({})
+        return res.render("index", { newBook });
+    } catch (error) {
+        console.log(error);
+    }
+})
+
+app.get("/addBook", (req, res) => {
+    res.render("addBook")
+})
+
+app.post("/addBook", async (req, res) => {
+    const book = req.body;
+    const price = Number(book.price)
+
+    if (book.price <= 0) {
+        res.send("Price Cannot be Zero or Negative...");
+    } else {
+        try {
+            const newBook = new BookModel(book);
+            await newBook.save();
+            res.redirect("/");
+        } catch (error) {
+            console.log(error);
+        }
+    }
+})
+
+app.get("/deleteBook", async (req, res) => {
+    const bookId = req.query.Id;
+    try {
+        await BookModel.findByIdAndDelete(bookId)
+        res.redirect("/");
+    } catch (error) {
+        console.log(error);
+    }
+})
+
+app.get("/editBook", async (req, res) => {
+    const bookId = req.query.Id;
+
+    try {
+        const book = await BookModel.findById(bookId)
+        res.render("editBook", { book });
+    } catch (error) {
+        console.log(error);
+    }
 })
