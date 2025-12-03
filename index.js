@@ -34,6 +34,9 @@ app.get("/addBook", (req, res) => {
 app.post("/addBook", async (req, res) => {
     const book = req.body;
     const price = Number(book.price)
+    const discountEligible = book.discountEligible;
+
+    book.discountEligible = discountEligible == "Yes" ? true : false;
 
     if (book.price <= 0) {
         res.send("Price Cannot be Zero or Negative...");
@@ -49,7 +52,7 @@ app.post("/addBook", async (req, res) => {
 })
 
 app.get("/deleteBook", async (req, res) => {
-    const bookId = req.query.Id;
+    const bookId = req.query.id;
     try {
         await BookModel.findByIdAndDelete(bookId)
         res.redirect("/");
@@ -59,12 +62,30 @@ app.get("/deleteBook", async (req, res) => {
 })
 
 app.get("/editBook", async (req, res) => {
-    const bookId = req.query.Id;
+    const bookId = req.query.id;
 
     try {
         const book = await BookModel.findById(bookId)
         res.render("editBook", { book });
     } catch (error) {
         console.log(error);
+    }
+})
+
+app.post("/editBook", async (req, res) => {
+    const bookBody = req.body;
+    const bookId = req.query.id;
+
+    bookBody.discountEligible = bookBody.discountEligible == "Yes" ? true : false;
+
+    if (Number(bookBody.price) <= 0) {
+        res.send("Price Cannot be Zero or Negative...");
+    } else {
+        try {
+            const editBook = await BookModel.findByIdAndUpdate(bookId, bookBody);
+            res.redirect("/");
+        } catch (error) {
+            console.log(error);
+        }
     }
 })
